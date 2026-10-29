@@ -1,5 +1,11 @@
+import Header from "../components/header/Header";
+
 function HomePage() {
-  return <>home</>;
+  return (
+    <main>
+      <Header />
+    </main>
+  );
 }
 
 export default HomePage;

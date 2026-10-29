@@ -10,7 +10,7 @@ function NotFoundPage() {
         <p className={styles.text}>
           The page you're looking for doesn't exist or has moved.
         </p>
-        <Link to="/" className={`button-primary ${styles.link}`}>
+        <Link to="/" className="button-primary">
           Back to home
         </Link>
       </div>

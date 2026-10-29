@@ -22,6 +22,7 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
   margin: 0;
+  padding: 0px 32px;
 }
 
 .field {
@@ -49,6 +50,8 @@ body {
   font-width: 600;
   font-family: inherit;
   cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
 }
 .button-primary:hover {
   opacity: 0.9;
