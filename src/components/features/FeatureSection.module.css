@@ -1,0 +1,52 @@
+.featureSection {
+  background: #fff;
+  padding: 88px 32px;
+}
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 620px;
+}
+.title {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-secondary);
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.featureCard {
+  border: 1px solid #dde2d9;
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.featureTitle {
+  margin: 0;
+  font-size: 20px;
+}
+.featureDescription {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-secondary);
+}

@@ -22,7 +22,6 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
   margin: 0;
-  padding: 0px 32px;
 }
 
 .field {
@@ -43,11 +42,11 @@ body {
 .button-primary {
   background: var(--color-primary);
   color: #fff;
-  border: none;
+  border: 1px solid var(--color-primary);
   border-radius: var(--radius-button);
   padding: 16px 24px;
   font-size: 16px;
-  font-width: 600;
+  font-weight: 600;
   font-family: inherit;
   cursor: pointer;
   display: inline-block;
@@ -55,4 +54,25 @@ body {
 }
 .button-primary:hover {
   opacity: 0.9;
+}
+
+.button-secondary {
+  background: #fff;
+  color: var(--color-text);
+  border: 1px solid #d5dad2;
+  border-radius: var(--radius-button);
+  padding: 16px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.button-secondary:hover {
+  background-color: #f6f7f4;
+  border: 1px solid var(--color-text);
 }
