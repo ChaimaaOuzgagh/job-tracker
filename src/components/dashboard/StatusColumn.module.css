@@ -1,0 +1,36 @@
+.statusColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #ecefe8;
+  padding: 14px;
+  border-radius: 14px;
+}
+.statusTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #44546a;
+}
+.jobCard {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.title {
+  margin: 0;
+  font-weight: 600;
+}
+.company {
+  margin: 0;
+  color: var(--color-secondary);
+}
+.highlight {
+  outline: 2px solid var(--color-primary);
+}
+.success {
+  background: #e3f1ef;
+}

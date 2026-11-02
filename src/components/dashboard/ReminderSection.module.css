@@ -1,0 +1,21 @@
+.remindersSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 24px;
+  border-radius: 14px;
+  border: 1px solid #dde2d9;
+  background-color: #fff;
+}
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0f1b2d;
+}
+.reminder {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid;
+  border-color: rgb(15, 27, 45) rgb(15, 27, 45) rgb(236, 239, 232);
+  font-size: 15px;
+}
