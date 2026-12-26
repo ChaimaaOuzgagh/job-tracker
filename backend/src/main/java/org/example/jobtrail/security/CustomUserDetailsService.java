@@ -1,7 +1,7 @@
 package org.example.jobtrail.security;
 
-import org.example.jobtrail.user.User;
-import org.example.jobtrail.user.UserRepository;
+import org.example.jobtrail.user.entity.User;
+import org.example.jobtrail.user.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

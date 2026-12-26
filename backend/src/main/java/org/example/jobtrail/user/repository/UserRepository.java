@@ -1,5 +1,6 @@
-package org.example.jobtrail.user;
+package org.example.jobtrail.user.repository;
 
+import org.example.jobtrail.user.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

@@ -1,8 +1,11 @@
-package org.example.jobtrail.auth;
+package org.example.jobtrail.auth.controller;
 
 import jakarta.validation.Valid;
-import org.example.jobtrail.user.User;
-import org.example.jobtrail.user.UserResponse;
+import org.example.jobtrail.auth.service.AuthService;
+import org.example.jobtrail.auth.dto.LoginRequest;
+import org.example.jobtrail.auth.dto.LoginResponse;
+import org.example.jobtrail.auth.dto.RegisterRequest;
+import org.example.jobtrail.user.dto.UserResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

@@ -1,4 +1,4 @@
-package org.example.jobtrail.user;
+package org.example.jobtrail.user.entity;
 
 import jakarta.persistence.*;
 

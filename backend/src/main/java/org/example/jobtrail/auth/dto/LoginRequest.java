@@ -1,4 +1,4 @@
-package org.example.jobtrail.auth;
+package org.example.jobtrail.auth.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
