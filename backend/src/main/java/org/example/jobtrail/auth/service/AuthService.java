@@ -1,10 +1,13 @@
-package org.example.jobtrail.auth;
+package org.example.jobtrail.auth.service;
 
+import org.example.jobtrail.auth.dto.LoginRequest;
+import org.example.jobtrail.auth.dto.LoginResponse;
+import org.example.jobtrail.auth.dto.RegisterRequest;
 import org.example.jobtrail.common.exception.EmailAlreadyUsedException;
 import org.example.jobtrail.security.JwtService;
-import org.example.jobtrail.user.User;
-import org.example.jobtrail.user.UserRepository;
-import org.example.jobtrail.user.UserResponse;
+import org.example.jobtrail.user.entity.User;
+import org.example.jobtrail.user.repository.UserRepository;
+import org.example.jobtrail.user.dto.UserResponse;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
