@@ -116,3 +116,8 @@
   color: #c5cedb;
   max-width: 440px;
 }
+.errorMessage {
+  color: #dc2626;
+  font-size: 0.75rem;
+  margin: 0;
+}
