@@ -3,7 +3,7 @@ import styles from "./AuthPage.module.css";
 import { useState } from "react";
 import { loginUser } from "../services/authService";
 import { validateLoginForm } from "../utils/authValidation";
-
+import useAuth from "../hooks/useAuth";
 function LoginPage() {
   const [formData, setFormData] = useState({
     email: "",
@@ -14,6 +14,7 @@ function LoginPage() {
   const [apiError, setApiError] = useState("");
 
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleChange = (e) => {
     const { value, name } = e.target;
@@ -32,7 +33,8 @@ function LoginPage() {
     }
     try {
       setIsLoading(true);
-      await loginUser(formData);
+      const { token } = await loginUser(formData);
+      login(token);
       navigate("/dashboard", { replace: true });
     } catch (error) {
       setApiError(
