@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styles from "./AuthPage.module.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { validateRegisterForm } from "../utils/authValidation";
 import { registerUser } from "../services/authService";
 
@@ -14,7 +14,8 @@ function RegisterPage() {
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [apiError, setApiError] = useState("");
-  const [success, setSuccess] = useState(false);
+
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -29,7 +30,6 @@ function RegisterPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setApiError("");
-    setSuccess(false);
     const validationErrors = validateRegisterForm(formData);
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) {
@@ -38,18 +38,12 @@ function RegisterPage() {
     try {
       setIsLoading(true);
       await registerUser(formData);
-      setFormData({
-        fullName: "",
-        email: "",
-        password: "",
-      });
-      setSuccess(true);
+      navigate("/login", { replace: true });
     } catch (error) {
       setApiError(
-        error.response?.data.error ||
+        error.response?.data?.error ||
           "Unable to create your account. Please try again.",
       );
-      setSuccess(false);
     } finally {
       setIsLoading(false);
     }
@@ -146,8 +140,6 @@ function RegisterPage() {
                   {apiError}
                 </p>
               )}
-
-              {success && <p role="status">Account created successfully!</p>}
               <button
                 type="submit"
                 className="button-primary"
