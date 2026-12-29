@@ -1,7 +1,48 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import styles from "./AuthPage.module.css";
+import { useState } from "react";
+import { loginUser } from "../services/authService";
+import { validateLoginForm } from "../utils/authValidation";
 
 function LoginPage() {
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+  const [isLoading, setIsLoading] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [apiError, setApiError] = useState("");
+
+  const navigate = useNavigate();
+
+  const handleChange = (e) => {
+    const { value, name } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setApiError("");
+    const validationErrors = validateLoginForm(formData);
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
+    try {
+      setIsLoading(true);
+      await loginUser(formData);
+      navigate("/dashboard", { replace: true });
+    } catch (error) {
+      setApiError(
+        error.response?.data?.error ||
+          "Unable to connect to your account. Please try again.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
   return (
     <main className={styles.authPage}>
       <div className={styles.formColumn}>
@@ -16,7 +57,7 @@ function LoginPage() {
                 Log in to pick up your job search where you left it.
               </p>
             </div>
-            <form className={styles.form}>
+            <form className={styles.form} onSubmit={handleSubmit} noValidate>
               <div className={styles.group}>
                 <label htmlFor="email" className={styles.label}>
                   Email
@@ -24,9 +65,19 @@ function LoginPage() {
                 <input
                   id="email"
                   type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   className="field"
                   placeholder="you@example.com"
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "email-error" : undefined}
                 />
+                {errors.email && (
+                  <p id="email-error" className={styles.errorMessage}>
+                    {errors.email}
+                  </p>
+                )}
               </div>
               <div className={styles.group}>
                 <div className={styles.labelPassword}>
@@ -40,11 +91,33 @@ function LoginPage() {
                 <input
                   id="password"
                   type="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
                   className="field"
                   placeholder="Your password"
+                  aria-invalid={!!errors.password}
+                  aria-describedby={
+                    errors.password ? "password-error" : undefined
+                  }
                 />
+                {errors.password && (
+                  <p id="password-error" className={styles.errorMessage}>
+                    {errors.password}
+                  </p>
+                )}
               </div>
-              <button className="button-primary">Log in</button>
+              {apiError && (
+                <p role="alert" className={styles.errorMessage}>
+                  {apiError}
+                </p>
+              )}
+              <button
+                type="submit"
+                className="button-primary"
+                disabled={isLoading}>
+                {isLoading ? "Logging in..." : "Log in"}
+              </button>
             </form>
             <p className={styles.newer}>
               New to JobTrail?
